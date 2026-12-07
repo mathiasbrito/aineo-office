@@ -146,3 +146,7 @@ make format      # stylua in place
 
 The suite builds the host the office is handed through the pinned aineo, and
 never runs the real Claude Code.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
