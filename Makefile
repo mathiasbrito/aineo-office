@@ -18,12 +18,13 @@ MINI_NVIM_URL := https://github.com/nvim-mini/mini.nvim
 MINI_NVIM_COMMIT := 1345d191bb3da9c7b0e977f4387c5761f9bff68d
 MINI_NVIM_DIR := $(ROOT)/deps/mini.nvim
 
-# aineo, the plugin the office runs in, pinned by commit: the suites run with
-# it on 'runtimepath' and build the host the office is handed through it.
+# aineo, the plugin the office runs in, pinned by commit (release v0.2.125):
+# the suites run with it on 'runtimepath' and build the host the office is
+# handed through it.
 # AINEO_URL may name another clone, a local one among them, that holds the
 # commit.
 AINEO_URL ?= https://github.com/mathiasbrito/aineo
-AINEO_COMMIT := 551d3deb6052f9fb484408613a94cdd95869c8a4
+AINEO_COMMIT := e32d990bc27724d302a775289dc21745031dba84
 AINEO_DIR := $(ROOT)/deps/aineo
 
 NVIM_TEST := nvim --headless --noplugin -u '$(ROOT)/scripts/minimal_init.lua'
