@@ -1,0 +1,20 @@
+# ---------------------------------------------------------------------------
+# aineo-office — repository ignore rules
+# ---------------------------------------------------------------------------
+
+# --- macOS -----------------------------------------------------------------
+.DS_Store
+._*
+
+# --- Editors ---------------------------------------------------------------
+.idea/
+.vscode/
+
+# --- Neovim plugin development ---------------------------------------------
+# Test dependencies fetched by the tooling (mini.nvim and aineo), and the
+# isolated XDG and Claude directories the suites run under. Never committed.
+/deps/
+/.tests/
+# The help's tag index, which `:helptags` writes next to doc/aineo-office.txt
+# in a checkout whose loader runs it.
+/doc/tags
