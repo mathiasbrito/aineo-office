@@ -81,6 +81,8 @@ problems of the packs found.
 
 ## Using it
 
+![The office over aineo's layout: Claude Code asks for permission on the left, and the subagent that asked raises its hand in the office](assets/office-in-layout.png)
+
 - The office shows by itself once the cursor has stayed out of aineo's panes
   column for three minutes (`office.idle_ms`), and at once with `\O` or
   `:Aineo office`.
