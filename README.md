@@ -1,49 +1,99 @@
 # aineo-office
 
-An animated office for [aineo](https://github.com/mathiasbrito/aineo), the
-Neovim console for Claude Code. When you leave the panes column of aineo's
-layout alone for a while, a screensaver covers it: an office where your Claude
-Code is a jelly bean at a desk and each subagent is another, acting out what
-the session does. It types while a tool call runs, goes to the whiteboard to
+**See what Claude Code and its subagents are doing, at a glance, as an
+animated office in Neovim.**
+
+![The aineo office: Claude Code's agents at work, drawn in Neovim](assets/office.png)
+
+aineo-office is a companion plugin for
+[aineo](https://github.com/mathiasbrito/aineo), the Neovim console for Claude
+Code. When you leave the panes column of aineo's layout alone for a while, or
+press `\O`, a screensaver covers it: an office where your Claude Code is a
+jelly bean at a desk and each subagent is another. They act out what the
+session does. An agent types while a tool call runs, goes to the whiteboard to
 think, to the file cabinet to read, waits with a hand up when Claude Code asks
 you for permission, prints a page when it reports, and, when it has nothing to
 do, gets a coffee, naps on the sofa, plays table tennis with another idle
 agent and pets the cat. A report that comes in shows as a card in its corner.
 
-It runs on what Claude Code already writes: the session's transcript, and the
-hook that tells the editor Claude Code is asking for permission. It calls no
-Claude, sends nothing to its terminal, makes no network request and spends no
-token. It draws two pixels to a cell, so it needs `'termguicolors'`, and
-`'ambiwidth'` left `single`.
+aineo-office is an independent project, not affiliated with or endorsed by
+Anthropic; Claude Code is named here only to say what it works with.
+
+## Contents
+
+- [Why install it](#why-install-it)
+- [Requirements](#requirements)
+- [Installation](#installation)
+- [Using it](#using-it)
+- [Settings](#settings)
+- [Office packs](#office-packs)
+- [Development](#development)
+- [License](#license)
+
+## Why install it
+
+- **Know what every agent is doing without reading a transcript.** Each agent
+  is in one of 24 states, from thinking and reading to running tests,
+  committing, waiting for its subagents or asking you a question, and the
+  office draws each one. A status list at the bottom names the agents and
+  what each is doing; a subagent's name plate gives its type, as
+  `Jack · ui-expert`.
+- **Permission waits stand out.** When Claude Code or one of its subagents is
+  about to ask for your permission, that agent stands with its hand up, so a
+  session stalled on a prompt is seen from across the room. The prompt itself
+  stays yours to answer, in Claude Code's terminal.
+- **It costs nothing to run.** It reads what Claude Code already writes: the
+  session's transcript, and the hook that tells the editor Claude Code is
+  asking for permission. It calls no Claude, sends nothing to Claude Code's
+  terminal, makes no network request and spends no token. While hidden, it
+  holds one timer and reads nothing.
+- **It is fun, and it is yours to redraw.** Everything in the office comes
+  from a pack of plain-text pixel art and a floor plan. Two ship with it, and
+  you can make your own and share it as a plugin.
 
 ## Requirements
 
-- aineo, which finds the office and hands it what it needs: aineo-office is
-  not used on its own. Keep the two on releases of the same office API
-  version; when they differ, aineo says so in one line.
+- [aineo](https://github.com/mathiasbrito/aineo), which finds the office and
+  hands it what it needs: aineo-office is not used on its own. Keep the two on
+  releases of the same office API version; when they differ, aineo says so in
+  one line.
 - Neovim 0.12 or newer.
+- `'termguicolors'` on, and `'ambiwidth'` left `single`: the office draws two
+  pixels to a cell with half blocks. With either wrong the office does not
+  show, and `\O` tells you why.
 
 ## Installation
 
-With [lazy.nvim](https://github.com/folke/lazy.nvim), beside aineo:
+Install it beside aineo, which is the recommended way to have it. With
+[lazy.nvim](https://github.com/folke/lazy.nvim):
 
 ```lua
 { 'mathiasbrito/aineo', version = '*', lazy = false },
 { 'mathiasbrito/aineo-office', version = '*', lazy = true },
 ```
 
-lazy.nvim loads the office the first time aineo asks for it: when a tab's
-layout opens, or when `:Aineo office` or `:checkhealth aineo` needs it. Then
-run `:checkhealth aineo`: its `Office` section says that the office is
-installed and the version of the office API it speaks, whether it can draw,
-and the problems of the packs found.
+`version = '*'` takes the newest release tag of each. lazy.nvim loads the
+office the first time aineo asks for it: when a tab's layout opens, or when
+`:Aineo office` or `:checkhealth aineo` needs it. Then run
+`:checkhealth aineo`: its `Office` section says that the office is installed
+and the version of the office API it speaks, whether it can draw, and the
+problems of the packs found.
 
 ## Using it
 
-`\O` or `:Aineo office` shows the office at once, and the cursor entering the
-panes column closes it. `:Aineo office` and its words — `check`, `states`,
-`preview`, `new`, `pack` and `reset` — are aineo's commands, which reach the
-office. `:help aineo-office.txt` is the reference.
+- The office shows by itself once the cursor has stayed out of aineo's panes
+  column for three minutes (`office.idle_ms`), and at once with `\O` or
+  `:Aineo office`.
+- The cursor entering a window the office covers closes it: a click, `\r`,
+  `\i`, `\g` or any key that moves into the panes column. Moving to Claude's
+  window or to a file leaves it where it is.
+- Each tab page has an office of its own, which follows that tab's session.
+- `:Aineo office reset` forgets every agent and acts out only what happens
+  from then on.
+
+`:Aineo office` and its words, `check`, `states`, `preview`, `new`, `pack` and
+`reset`, are aineo's commands, which reach the office; the office's settings
+are in aineo's configuration. `:help aineo-office.txt` is the reference.
 
 ## Settings
 
